@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소식 게시판 | 맥사이</title>
+<meta name="description" content="모바일 게임 개발사 맥사이의 회사 소개, 출시 게임 오픈프론트와 공지사항을 확인하세요.">
+<meta property="og:image" content="https://maxaigames.com/assets/coast.webp">
+<meta name="theme-color" content="#091928">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3.8v16.4L20 12Z" fill="currentColor"/></symbol>
+<symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+</defs></svg>
+<header><div class="wrap">
+<a class="brand" href="./"><img src="assets/mark.svg" alt=""><span data-en="MAXAI">맥사이</span></a>
+<nav>
+<a href="index.html#studio" data-en="About">회사 소개</a>
+<a href="index.html#game" data-en="Games">출시 게임</a>
+<a href="news.html" data-en="News">소식 게시판</a>
+<a href="index.html#support" data-en="Support">고객지원</a>
+</nav>
+<div class="language"><svg><use href="#world"/></svg><button aria-pressed="true" lang="ko">KO</button><i></i><button aria-pressed="false" lang="en">EN</button></div>
+<button class="menu" aria-label="메뉴" aria-expanded="false"><span></span><span></span></button>
+</div></header>
+<main class="wrap board">
+<div class="kicker"><b></b> MAXAI NEWS</div>
+<h1 data-en="News">소식 게시판</h1>
+<details id="gameplay" open>
+<summary class="headline"><span data-en="OpenFront">오픈프론트</span><strong data-en="Watch a battle unfold in OpenFront">영상으로 만나는 오픈프론트 전투</strong><b></b></summary>
+<article>
+<p data-en="Watch a short battle between bots. Follow the shifting borders as armies advance, then see what happens when a missile hits.">봇들의 전투를 담은 짧은 게임플레이 영상입니다. 병력이 진격할 때 국경선이 어떻게 움직이는지, 미사일이 떨어진 후 전장이 어떻게 달라지는지 살펴보세요.</p>
+<video controls playsinline preload="none" poster="assets/game.webp" src="assets/game.mp4"></video>
+</article>
+</details>
+<details id="support">
+<summary class="headline"><span data-en="Notice">공지</span><strong data-en="How to report a game issue">게임 이용 중 문제가 생겼을 때</strong><b></b></summary>
+<article><p data-en="Email us with your device model, the approximate time of the issue and what happened. Please leave out passwords and verification codes.">기기 모델과 문제가 발생한 시간, 당시 상황을 적어 아래 메일로 보내주세요. 비밀번호나 인증번호는 보내지 마세요.</p>
+<a class="textlink" href="mailto:support@maxaigames.com">support@maxaigames.com ↗</a></article>
+</details>
+<a class="textlink" href="index.html" data-en="← Back to MAXAI">← 홈페이지로 돌아가기</a>
+</main>
+<footer class="wrap"><a class="brand" href="./"><img src="assets/mark.svg" alt=""><span data-en="MAXAI">맥사이</span></a><span>© MAXAI Games</span></footer>
+</body>
+</html>

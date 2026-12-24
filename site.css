@@ -1,0 +1,126 @@
+@font-face{font-family:Anton;src:url(assets/Anton.ttf);font-display:swap}
+*{box-sizing:border-box}
+:root{--gold:#ffcd49;--ink:#091623;--line:#ffffff30;scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;color:#fff;background:var(--ink);font:16px/1.65 "Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;word-break:keep-all}
+a,button{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;padding:0;background:none;font:inherit}
+button,a{transition:color .2s,background-color .2s}
+a:hover,button:hover{color:var(--gold)}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;vertical-align:middle}
+.defs{position:absolute;width:0;height:0}
+.wrap{width:min(87%,1360px);margin:auto}
+header{position:absolute;z-index:3;inset:0 0 auto;background:linear-gradient(#041221a6,transparent)}
+header .wrap,nav,.brand,.language,.controls,.index,.scene,.actions,.primary,.more,footer,dialog div{display:flex;align-items:center}
+header .wrap{height:90px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{gap:9px;font:1000 28px Arial;letter-spacing:-1.5px}
+.brand img{width:40px}
+nav{gap:46px;font-size:15px;font-weight:bold}
+.up{transform:rotate(-45deg);width:16px}
+.language{gap:12px;font:bold 14px Arial}
+.language i{height:11px;width:1px;background:#ffffff66}
+.language button{padding:10px 0;color:#aab6c3}
+.language button[aria-pressed=true],.language button:hover{color:#fff}
+.menu{display:none}
+.hero{position:relative;isolation:isolate;background:#123149}
+.art,.art img,.art:after{position:absolute;inset:0;width:100%;height:100%}
+.art{overflow:hidden;z-index:-1}
+.art img{object-fit:cover;transform:scaleX(-1);transition:opacity .85s}
+.art img+img{opacity:0}
+.after .art img+img{opacity:1}
+.art:after{content:"";background:linear-gradient(90deg,#031221ba,transparent 72%),linear-gradient(0deg,#061421db,transparent 26%,transparent 72%,#04172b33)}
+.stage{min-height:clamp(690px,95svh,1030px);display:flex;flex-direction:column;padding:112px 0 44px}
+.copy{margin:auto 0;padding:48px 0}
+.kicker{display:flex;align-items:center;gap:14px;color:var(--gold);font:bold 13px Arial;letter-spacing:3px}
+.kicker b{width:38px;height:3px;background:currentColor;transform:skew(-25deg)}
+h1{font:normal clamp(100px,10.4vw,170px)/1.15 Anton,Impact,sans-serif;letter-spacing:-.018em;margin:22px 0 20px -.015em;text-shadow:0 5px 16px #00132644}
+p{margin:0;color:#d9e4ed;font-size:clamp(17px,1.35vw,22px);line-height:1.75;letter-spacing:-.035em;max-width:26em}
+.copy p{color:#f1f6fa;text-shadow:0 2px 6px #04111e}
+.actions{gap:32px;margin-top:40px;font-weight:700}
+.primary,.more{gap:12px;justify-content:center}
+.primary{height:60px;padding:0 30px;background:var(--gold);color:#101d28;border-radius:6px}
+.primary:hover{background:#ffe183;color:#000}
+.more svg{transform:rotate(90deg);width:18px}
+.controls{gap:12px}
+.controls button,.preview span{border-radius:50%;border:1px solid #ffffff88;display:grid;place-items:center;width:46px;height:46px;background:#04172340}
+.controls button:hover,.preview:hover span{color:var(--ink);background:white}
+.prev{transform:rotate(180deg)}
+.index{margin-left:16px;gap:14px;color:#b8c4ce;font:600 13px Arial;letter-spacing:1px}
+.index strong{color:white}
+.track{width:102px;height:2px;background:#ffffff52}
+.track:before{content:"";display:block;width:50%;height:100%;background:var(--gold);transition:transform .4s}
+.after .track:before{transform:translateX(100%)}
+.scene{margin-left:auto;gap:12px;font-size:14px;font-weight:bold;letter-spacing:.06em}
+.cross{width:15px;height:15px;border:1.5px solid var(--gold);border-radius:50%;outline:3px dotted var(--gold);outline-offset:2px;transform:scale(.8)}
+.feature,#support .wrap{display:grid;grid-template-columns:42fr 58fr;gap:7%;align-items:center;padding:110px 0}
+h2{font-size:clamp(32px,3.5vw,56px);line-height:1.25;letter-spacing:-.055em;margin:26px 0}
+.feature p{font-size:17px;color:#b0c1d0}
+.preview{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 60px #0004}
+.preview img,video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.preview span{position:absolute;inset:0;margin:auto;width:70px;height:70px;background:#081626c9}
+#support{background:#102233}
+#support .wrap{padding:70px 0}
+#support h2{margin:18px 0 10px}
+.links{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.links a{border-bottom:1px solid var(--line);padding:18px 0}
+.links a:after{content:"↗";float:right}
+footer{justify-content:space-between;padding:32px 0;color:#afbecc;font-size:14px}
+footer .brand{font-size:21px}footer img{max-width:30px}
+dialog{width:min(92vw,1080px);padding:0;border:1px solid var(--line);border-radius:12px;background:#102233}
+dialog::backdrop{background:#020a12e8}
+dialog div{justify-content:space-between;padding:6px 18px;font-size:14px}
+dialog button{font-size:30px;width:40px}
+video{max-height:75svh;object-fit:contain;background:#000}
+@media(max-width:800px){
+header .wrap{height:72px}.brand{font-size:23px}.brand img{width:32px}.language{margin-left:auto;gap:9px;font-size:13px}
+.menu{display:grid;gap:6px;padding:14px 0 14px 20px}.menu span{width:22px;height:2px;background:white}
+nav{display:none;position:absolute;top:72px;left:0;right:0;background:#091623;padding:18px 6.5%;gap:0}
+nav.open{display:grid}nav a{padding:12px 0}
+.stage{min-height:max(640px,95svh);padding:80px 0 30px}
+.art img{object-position:30% center}
+.art:after{background:linear-gradient(#06162866,transparent 24%,#051526b8 52%,#041321f5)}
+.copy{margin:auto 0 0;padding:80px 0 52px}
+.kicker{font-size:11px;letter-spacing:2px}
+h1{font-size:18vw;margin:16px 0}
+.copy p{font-size:clamp(14px,3.8vw,18px)}
+.actions{margin-top:28px;gap:22px;font-size:14px}.primary{height:52px;padding:0 18px;gap:8px}.more{gap:4px}
+.controls{gap:8px}.controls button{width:38px;height:38px}.track{width:46px}.index{gap:8px;margin-left:6px;font-size:11px}
+.scene{font-size:12px;gap:8px}.feature,#support .wrap{grid-template-columns:1fr;gap:32px;padding:64px 0}
+.feature p{font-size:16px}.links{font-size:14px;column-gap:16px}
+}
+@media(max-width:380px){.scene .cross,.language svg{display:none}.actions{gap:12px;font-size:13px}.primary{padding:0 12px}.links{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}:root{scroll-behavior:auto}}
+
+:lang(ko) h1{font-family:"Malgun Gothic",sans-serif;font-weight:1000;letter-spacing:-.085em}
+.brand span:lang(ko){font-family:"Malgun Gothic",sans-serif;font-weight:900}
+.studio{display:grid;grid-template-columns:42fr 58fr;gap:7%;padding:88px 0;border-bottom:1px solid var(--line)}
+.studio p,.board p{max-width:39em}
+.textlink{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-weight:bold;margin-top:24px}
+.textlink:hover{color:#fff}
+.genre{font-size:15px;color:var(--gold);margin-bottom:16px}
+.feature h2{margin-bottom:14px}
+.updates{padding:60px 0 100px;border-top:1px solid var(--line)}
+.newshead,.headline{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.newshead .textlink{margin:0;font-size:14px}
+.headline{cursor:pointer;border-bottom:1px solid var(--line);padding:26px 0;list-style:none}
+.headline::-webkit-details-marker{display:none}
+.headline span{color:var(--gold);min-width:120px;font-size:14px}
+.headline strong{flex:1;font-size:clamp(16px,1.5vw,22px)}
+.headline b:before{content:"+";font-size:24px}
+details[open] b:before{content:"−"}
+.board{padding:170px 0 90px;min-height:90svh;max-width:1020px}
+.board h1{font-size:clamp(38px,6vw,80px);margin-bottom:60px}
+.board article{padding:32px 0 48px}
+.board video{max-width:760px;margin-top:26px;border-radius:10px}
+.board details,.updates .headline{border-top:1px solid var(--line)}
+.board summary:hover{color:var(--gold)}
+.board details:not([open]) summary{border-bottom:none}
+.board details:last-of-type{border-bottom:1px solid var(--line)}
+@media(max-width:800px){
+.studio{grid-template-columns:1fr;gap:0;padding:58px 0}
+.studio h2{margin:18px 0}
+.updates{padding:46px 0 64px}
+.headline{display:grid;grid-template-columns:1fr auto;gap:6px;padding:20px 0}
+.headline strong{grid-column:1}.headline svg,.headline b{grid-area:1/2/3/3}
+.board{padding:120px 0 65px}.board h1{margin-bottom:32px}
+.genre{font-size:14px}.newshead{gap:4px}.newshead .textlink{font-size:12px}
+}
