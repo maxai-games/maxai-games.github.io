@@ -19,6 +19,7 @@ document.addEventListener('keydown', e => {
   }
 });
 function showScene() {
+  if (!$('.hero')) return;
   $('.hero').classList.toggle('after', ruins);
   $('.index strong').textContent = ruins ? '02' : '01';
   $('#scene').textContent = english ? (ruins ? 'Aftermath' : 'Coastal Front') : (ruins ? '폭격 이후' : '해안 전선');
@@ -43,13 +44,31 @@ function translate(en) {
     el.dataset.koLabel ??= el.getAttribute('aria-label');
     el.setAttribute('aria-label', en ? ['Menu','Previous landscape','Next landscape','Watch gameplay','Close'][i] : el.dataset.koLabel);
   });
+  document.title = $('.board') ? (en ? 'News | MAXAI' : '소식 게시판 | 맥사이') : (en ? 'MAXAI Games' : '맥사이 | MAXAI');
+  all('a[href^="news.html"],a[href^="index.html"],a[href="./"]').forEach(a => {
+    a.dataset.original ??= a.getAttribute('href');
+    const [path, hash] = a.dataset.original.split('#');
+    a.href = path + (en ? '?lang=en' : '') + (hash ? '#' + hash : '');
+  });
   showScene();
 }
-all('.language button').forEach(btn => btn.onclick = () => translate(btn.lang === 'en'));
+translate(new URLSearchParams(location.search).get('lang') === 'en');
+all('.language button').forEach(btn => btn.onclick = () => {
+  translate(btn.lang === 'en');
+  const url = new URL(location.href);
+  if (english) url.searchParams.set('lang', 'en');
+  else url.searchParams.delete('lang');
+  history.replaceState(null, '', url);
+});
 all('.launch').forEach(btn => btn.onclick = () => {
   modal.showModal();
   video.play().catch(() => {});
 });
+if (modal) {
 $('dialog button').onclick = () => modal.close();
 modal.onclick = e => { if (e.target === modal) modal.close(); };
 modal.onclose = () => video.pause();
+}
+all('details').forEach(post => post.addEventListener('toggle', () => {
+  if (!post.open) post.querySelector('video')?.pause();
+}));

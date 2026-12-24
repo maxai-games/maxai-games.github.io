@@ -89,3 +89,38 @@ h1{font-size:18vw;margin:16px 0}
 }
 @media(max-width:380px){.scene .cross,.language svg{display:none}.actions{gap:12px;font-size:13px}.primary{padding:0 12px}.links{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}:root{scroll-behavior:auto}}
+
+:lang(ko) h1{font-family:"Malgun Gothic",sans-serif;font-weight:1000;letter-spacing:-.085em}
+.brand span:lang(ko){font-family:"Malgun Gothic",sans-serif;font-weight:900}
+.studio{display:grid;grid-template-columns:42fr 58fr;gap:7%;padding:88px 0;border-bottom:1px solid var(--line)}
+.studio p,.board p{max-width:39em}
+.textlink{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-weight:bold;margin-top:24px}
+.textlink:hover{color:#fff}
+.genre{font-size:15px;color:var(--gold);margin-bottom:16px}
+.feature h2{margin-bottom:14px}
+.updates{padding:60px 0 100px;border-top:1px solid var(--line)}
+.newshead,.headline{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.newshead .textlink{margin:0;font-size:14px}
+.headline{cursor:pointer;border-bottom:1px solid var(--line);padding:26px 0;list-style:none}
+.headline::-webkit-details-marker{display:none}
+.headline span{color:var(--gold);min-width:120px;font-size:14px}
+.headline strong{flex:1;font-size:clamp(16px,1.5vw,22px)}
+.headline b:before{content:"+";font-size:24px}
+details[open] b:before{content:"−"}
+.board{padding:170px 0 90px;min-height:90svh;max-width:1020px}
+.board h1{font-size:clamp(38px,6vw,80px);margin-bottom:60px}
+.board article{padding:32px 0 48px}
+.board video{max-width:760px;margin-top:26px;border-radius:10px}
+.board details,.updates .headline{border-top:1px solid var(--line)}
+.board summary:hover{color:var(--gold)}
+.board details:not([open]) summary{border-bottom:none}
+.board details:last-of-type{border-bottom:1px solid var(--line)}
+@media(max-width:800px){
+.studio{grid-template-columns:1fr;gap:0;padding:58px 0}
+.studio h2{margin:18px 0}
+.updates{padding:46px 0 64px}
+.headline{display:grid;grid-template-columns:1fr auto;gap:6px;padding:20px 0}
+.headline strong{grid-column:1}.headline svg,.headline b{grid-area:1/2/3/3}
+.board{padding:120px 0 65px}.board h1{margin-bottom:32px}
+.genre{font-size:14px}.newshead{gap:4px}.newshead .textlink{font-size:12px}
+}
